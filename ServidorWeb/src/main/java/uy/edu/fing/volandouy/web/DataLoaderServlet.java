@@ -2,7 +2,6 @@ package uy.edu.fing.volandouy.web;
 
 import java.io.IOException;
 
-import jakarta.servlet.ServletContext;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -21,19 +20,14 @@ public class DataLoaderServlet extends HttpServlet {
 	@Override
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
-		ServletContext context = getServletContext();
-		// Obtener el path absoluto de la carpeta resources
-		String basePath = context.getRealPath("/WEB-INF/classes");
-
 		try {
 			DataLoaderService serviceImplementacion = WebServiceAdapter.getService(DataLoaderService.class, "DataLoaderService");
-			serviceImplementacion.cargarDatos(basePath);
+			serviceImplementacion.cargarDatos("");
+			request.setAttribute("datosCargados", true);
 			request.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(request, response);
 
-		} catch (IOException e) {
-			response.getWriter().write("Error al cargar los datos: " + e.getMessage());
 		} catch (Exception e) {
-			response.getWriter().write("Error al procesar los datos: " + e.getMessage());
+			throw new ServletException("Error al cargar los datos de ejemplo", e);
 		}
 	}
 

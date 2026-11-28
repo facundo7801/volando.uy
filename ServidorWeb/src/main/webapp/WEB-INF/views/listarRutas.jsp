@@ -29,7 +29,7 @@
 				%>
 				<div class="col-md-6 col-lg-4 mb-4">
 					<div class="card shadow-sm h-100">
-						<img src="/ServidorWeb/Imagenes?nombreImagen=<%= ruta.getImagen() != null ? ruta.getImagen() : "noimg.jpg" %>" class="card-img-top imagen-ruta" alt="Imagen de ruta">
+						<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= ruta.getImagen() != null ? ruta.getImagen() : "noimg.jpg" %>" class="card-img-top imagen-ruta" alt="Imagen de ruta">
 						<div class="card-body d-flex flex-column">
 							<h5 class="card-title"><%=ruta.getNombre()%></h5>
 							<p class="card-text"><%=ruta.getResumen()%></p>

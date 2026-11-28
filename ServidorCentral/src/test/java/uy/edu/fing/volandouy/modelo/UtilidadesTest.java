@@ -179,9 +179,10 @@ public class UtilidadesTest {
 	    public void testGetAnios() {
 	        // Verificar los años generados
 	        Integer[] anios = Utilidades.getAnios();
-	        assertEquals(101, anios.length); // Se generan 101 años
+	        int anioActual = Calendar.getInstance().get(Calendar.YEAR);
+	        assertEquals(anioActual - 1924 + 1, anios.length);
 	        assertEquals(Integer.valueOf(1924), anios[0]); // El primer año es 1924
-	        assertEquals(Integer.valueOf(2024), anios[100]); // El último año es 2024
+	        assertEquals(Integer.valueOf(anioActual), anios[anios.length - 1]); // El último año es el actual
 	    }
 	    
 	 

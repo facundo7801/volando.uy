@@ -33,7 +33,7 @@
 				%>
 
 					<div class="vuelo">
-						<img src="/ServidorMobile/Imagenes?nombreImagen=<%= vueloRuta.getImagen() != null ? vueloRuta.getImagen() : "noimg.jpg" %>" alt="Imagen de vuelo">
+						<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= vueloRuta.getImagen() != null ? vueloRuta.getImagen() : "noimg.jpg" %>" alt="Imagen de vuelo">
 						<div class="informacion">
 							<h3><%=vueloRuta.getNombre() %></h3>
 							<a

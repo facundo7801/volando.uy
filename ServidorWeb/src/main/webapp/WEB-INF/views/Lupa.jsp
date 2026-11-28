@@ -251,7 +251,7 @@
 					RutaDeVueloDto ruta = (RutaDeVueloDto)resultado.getEntidad();
 				%>
 					<div class="vuelo">
-						<img src="/ServidorWeb/Imagenes?nombreImagen=<%= ruta.getImagen() != null ? ruta.getImagen() : "noimg.jpg" %>" alt="Imagen de ruta">
+						<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= ruta.getImagen() != null ? ruta.getImagen() : "noimg.jpg" %>" alt="Imagen de ruta">
 						<div class="informacion">
 							<h3><%=ruta.getNombre() %> (Ruta)</h3>
 							<p><%=ruta.getResumen() %></p>
@@ -273,7 +273,7 @@
 					}
 				%>
 					<div class="vuelo">
-						<img src="/ServidorWeb/Imagenes?nombreImagen=<%= paquete.getImagen() != null ? paquete.getImagen() : "noimg.jpg" %>" alt="Imagen de paquete">
+						<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= paquete.getImagen() != null ? paquete.getImagen() : "noimg.jpg" %>" alt="Imagen de paquete">
 						<div class="informacion">
 							<h3><%=paquete.getNombre() %> (Paquete)</h3>
 							<p><%=paquete.getDescripcion() %></p>

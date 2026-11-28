@@ -30,7 +30,7 @@
 			%>
 
 				<div class="vuelo">
-					<img src="/ServidorWeb/Imagenes?nombreImagen=<%= ruta.getImagen() != null ? ruta.getImagen() : "noimg.jpg" %>" alt="Imagen de ruta">
+					<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= ruta.getImagen() != null ? ruta.getImagen() : "noimg.jpg" %>" alt="Imagen de ruta">
 					
 					<div class="informacion">
 						<h3><%=ruta.getNombre() %></h3>

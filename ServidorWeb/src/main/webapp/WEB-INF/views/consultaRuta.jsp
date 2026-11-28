@@ -165,7 +165,7 @@ h1 {
 			if (ruta != null) {
 			%>
 			<div class="card">
-				<img src="/ServidorWeb/Imagenes?nombreImagen=<%= ruta.getImagen() != null ? ruta.getImagen() : "noimg.jpg" %>" alt="Imagen de ruta">
+				<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= ruta.getImagen() != null ? ruta.getImagen() : "noimg.jpg" %>" alt="Imagen de ruta">
 
 				<ul class="details-list">
 					<li><p>Nombre:</p> <strong><%=ruta.getNombre()%></strong></li>

@@ -66,7 +66,7 @@
     function actualizarHref() {
         var textoBusqueda = document.getElementById('searchInput').value;
 
-        var url = "LupaServlet?busqueda=" + textoBusqueda;
+        var url = "LupaServlet?busqueda=" + encodeURIComponent(textoBusqueda);
         
         document.getElementById('buscarLink').href = url;
     }

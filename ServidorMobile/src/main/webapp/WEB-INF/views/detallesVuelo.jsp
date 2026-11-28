@@ -29,7 +29,7 @@
 			%>
 			<h1>Detalles del Vuelo</h1>
 			<div class="card">
-				<img src="/ServidorMobile/Imagenes?nombreImagen=<%= datavuelo.getImagen() != null ? datavuelo.getImagen() : "noimg.jpg" %>" alt="Imagen de vuelo">
+				<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= datavuelo.getImagen() != null ? datavuelo.getImagen() : "noimg.jpg" %>" alt="Imagen de vuelo">
 				<ul class="details-list">
 					<li><p>Nombre:</p> <strong><%=datavuelo.getNombre()%></strong></li>
 					<li><p>Fecha del vuelo:</p> <strong><%=dateFormat.format(datavuelo.getFecha().toGregorianCalendar().getTime())%></strong></li>

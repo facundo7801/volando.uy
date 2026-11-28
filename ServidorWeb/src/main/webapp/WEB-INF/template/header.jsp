@@ -96,7 +96,7 @@
         	textoValido = false;
         	event.preventDefault();
         }else{
-	        var url = "LupaServlet?busqueda=" + textoBusqueda;
+	        var url = "LupaServlet?busqueda=" + encodeURIComponent(textoBusqueda);
 	        document.getElementById('buscarLink').href = url;
 	        textoValido = true;
     	}

@@ -17,8 +17,7 @@
 		<div class="card">
 			<div class="form-container">
 				<h2>Iniciar Sesión</h2>
-				<form class="form-personalizado" action="loginServlet" method="post"
-					onsubmit="return validarFormulario();">
+				<form class="form-personalizado" action="loginServlet" method="post">
 					<c:if test="${not empty errorMessage}">
 						<div id="error_message">${errorMessage}</div>
 					</c:if>
@@ -48,34 +47,17 @@
 							href="RegistrarUsuarioServlet">Registrar Usuario</a>
 					</div>
 				</form>
+				<c:if test="${datosCargados}">
+					<p role="status">Los datos de ejemplo ya est&#225;n disponibles.</p>
+				</c:if>
+				<form action="DataLoaderServlet" method="post">
+					<button type="submit" class="btn btn-link">Cargar datos de ejemplo</button>
+				</form>
 			</div>
 		</div>
 	</section>
 	<%@ include file="../template/footer.jsp"%>
-	<script>
-		// Verificar el estado del botón en localStorage al cargar la página
-		document.addEventListener("DOMContentLoaded", function() {
-			if (localStorage.getItem("cargarDatosDeshabilitado") === "true") {
-				var botonCargarDatos = document
-						.getElementById("btn-cargar-datos");
-				botonCargarDatos.disabled = true;
-				botonCargarDatos.innerText = "Carga completa";
-			}
-		});
 
-		// Función para manejar el clic en "Cargar Datos"
-		function cargarDatos() {
-			var botonCargarDatos = document.getElementById("btn-cargar-datos");
-			botonCargarDatos.disabled = true;
-			botonCargarDatos.innerText = "Cargando...";
-
-			// Almacenar el estado del botón en localStorage
-			localStorage.setItem("cargarDatosDeshabilitado", "true");
-
-			// Redirigir al servlet para cargar los datos
-			window.location.href = 'DataLoaderServlet';
-		}
-	</script>
 
 
 </body>

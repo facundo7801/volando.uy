@@ -813,7 +813,7 @@ public class ConsultaUsuario extends JInternalFrame {
 			CBDia.removeAllItems();
 		}
 		Integer mes = Utilidades.MesStringToInt((String) CBMes.getSelectedItem());
-		Integer anio = (Integer) CBAnio.getSelectedIndex();
+		Integer anio = (Integer) CBAnio.getSelectedItem();
 		for (Integer dia : Utilidades.getDias(mes, anio)) {
 			CBDia.addItem(dia);
 		}

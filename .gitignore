@@ -2,3 +2,7 @@
 ServidorCentral/target/
 
 .metadata/
+
+runtime/
+ServidorWeb/target/
+ServidorMobile/target/

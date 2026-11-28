@@ -1,6 +1,6 @@
 package uy.edu.fing.volandouy.webServices;
 
-import java.io.FileInputStream;
+import java.io.InputStream;
 import java.io.IOException;
 import java.util.Properties;
 
@@ -8,12 +8,13 @@ import jakarta.xml.ws.Endpoint;
 
     public class LoginPublicador {
         // Mantén aquí las propiedades y métodos estáticos anteriores
-    	private static final String CONFIG_PATH = System.getProperty("user.dir") + "/../../../../.volandoUy/config.properties";
+    	private static final String CONFIG_PATH = "/config.properties";
         private static final Properties properties = new Properties();
 
         
         static {
-            try (FileInputStream fis = new FileInputStream(CONFIG_PATH)) {
+            try (InputStream fis = LoginPublicador.class.getResourceAsStream(CONFIG_PATH)) {
+                if (fis == null) throw new IOException(CONFIG_PATH);
                 properties.load(fis);
             } catch (IOException e) {
                 throw new RuntimeException("Error al cargar el archivo de configuración: " + CONFIG_PATH, e);
@@ -25,7 +26,7 @@ import jakarta.xml.ws.Endpoint;
 		    }
 		
 		    private static String replaceBaseURL(String url) {
-		        return url.replace("${baseURL}", getProperty("baseURL"));
+		        return url.replace("${baseURL}", System.getProperty("volando.baseURL", getProperty("baseURL")));
 		    }
         public void iniciarPublicacion() {
             String loginServiceURL = replaceBaseURL(getProperty("LoginService"));

@@ -6,6 +6,7 @@
 	<artifactId>ServidorCentral</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
+	<properties><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties>
 	<dependencies>
 
 		<dependency>
@@ -85,7 +86,8 @@
 							<goal>single</goal>
 						</goals>
 						<configuration>
-							<descriptorRefs>
+							<archive><manifest><mainClass>uy.edu.fing.volandouy.gui.MainViewV2</mainClass></manifest></archive>
+                            <descriptorRefs>
 								<descriptorRef>jar-with-dependencies</descriptorRef>
 							</descriptorRefs>
 						</configuration>

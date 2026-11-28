@@ -617,7 +617,7 @@ public class AltaUsuario extends JInternalFrame {
 			CBDia.removeAllItems();
 		}
 		Integer mes = Utilidades.MesStringToInt((String) CBMes.getSelectedItem());
-		Integer anio = (Integer) CBAnio.getSelectedIndex();
+		Integer anio = (Integer) CBAnio.getSelectedItem();
 		for (Integer dia : Utilidades.getDias(mes, anio)) {
 			CBDia.addItem(dia);
 		}
@@ -810,7 +810,7 @@ public class AltaUsuario extends JInternalFrame {
 			comboBoxFechaAltaDia.removeAllItems();
 		}
 		Integer mes = Utilidades.MesStringToInt((String) comboBoxFechaAltaMes.getSelectedItem());
-		Integer anio = (Integer) comboBoxFechaAltaAnio.getSelectedIndex();
+		Integer anio = (Integer) comboBoxFechaAltaAnio.getSelectedItem();
 		for (Integer dia : Utilidades.getDias(mes, anio)) {
 			comboBoxFechaAltaDia.addItem(dia);
 		}

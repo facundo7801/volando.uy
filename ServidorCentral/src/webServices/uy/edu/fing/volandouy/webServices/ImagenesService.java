@@ -1,7 +1,7 @@
 package uy.edu.fing.volandouy.webServices;
 
-import java.io.File;
-import java.io.FileInputStream;
+
+import java.io.InputStream;
 import java.io.IOException;
 
 import jakarta.jws.WebParam;
@@ -46,18 +46,11 @@ private Endpoint endpoint = null;
 	
 	@WebMethod
 	public byte[] getFile(String name) {
-		byte[] byteArray = null;
-		try {
-		        File f = new File("imagenes/" + name);
-		        FileInputStream streamer = new FileInputStream(f);
-		        byteArray = new byte[streamer.available()];
-		        streamer.read(byteArray);
-		        
-		} catch (IOException e) {
-		        e.printStackTrace();
-		}
-		
-		return byteArray;
-		
-		} 
+        if (name == null || name.contains("/") || name.contains("\\") || name.equals("..")) return null;
+        try (InputStream input = ImagenesService.class.getResourceAsStream("/imagenes/" + name)) {
+            return input == null ? null : input.readAllBytes();
+        } catch (IOException e) {
+            throw new IllegalStateException("Error al leer la imagen " + name, e);
+        }
+    }
 }

@@ -42,17 +42,6 @@ public class DataLoaderService {
 	
 	@WebMethod
 	public void cargarDatos(String basePath) throws Exception{
-		DataLoader dataLoader = new DataLoader(true, basePath);
-		
-		dataLoader.loadAllFiles();
-		dataLoader.processUsuarios();
-		dataLoader.processCategorias();
-		dataLoader.processCiudades();
-		dataLoader.processRutasDeVuelo();
-		dataLoader.processVuelos();
-		dataLoader.processReservasYPasajes();
-		dataLoader.processPaquetes();
-		dataLoader.processPaquetesRutas();
-		dataLoader.processComprasPaquetes();
+		DataLoader.cargarDatosDeEjemplo();
 	}
 }

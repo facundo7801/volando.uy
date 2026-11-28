@@ -41,7 +41,7 @@
 					ClienteDto cliente = (ClienteDto) usuario;
 			%>
 			<div class="user-details">
-				<img src="/ServidorWeb/Imagenes?nombreImagen=<%= cliente.getImagen() != null ? cliente.getImagen() : "noimg.jpg" %>" alt="Imagen de cliente">
+				<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= cliente.getImagen() != null ? cliente.getImagen() : "noimg.jpg" %>" alt="Imagen de cliente">
 
 				<div class="details-content">
 					<ul>
@@ -93,7 +93,7 @@
 			AerolineaDto aerolinea = (AerolineaDto) usuario;
 			%>
 			<div class="user-details">
-				<img src="/ServidorWeb/Imagenes?nombreImagen=<%= aerolinea.getImagen() != null ? aerolinea.getImagen() : "noimg.jpg" %>" alt="Imagen de aerolinea">
+				<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= aerolinea.getImagen() != null ? aerolinea.getImagen() : "noimg.jpg" %>" alt="Imagen de aerolinea">
 
 				<div class="details-content">
 					<ul>

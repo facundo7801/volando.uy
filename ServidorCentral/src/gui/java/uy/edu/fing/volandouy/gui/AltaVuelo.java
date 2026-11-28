@@ -455,7 +455,7 @@ public class AltaVuelo extends JInternalFrame {
 				comboBoxFechaDia.removeAllItems();
 			}
 			Integer mes = Utilidades.MesStringToInt((String) comboBoxFechaMes.getSelectedItem());
-			Integer anio = (Integer) comboBoxFechaAnio.getSelectedIndex();
+			Integer anio = (Integer) comboBoxFechaAnio.getSelectedItem();
 			for (Integer dia : Utilidades.getDias(mes, anio)) {
 				comboBoxFechaDia.addItem(dia);
 			}
@@ -473,7 +473,7 @@ public class AltaVuelo extends JInternalFrame {
 				comboBoxFechaAltaDia.removeAllItems();
 			}
 			Integer mes = Utilidades.MesStringToInt((String) comboBoxFechaAltaMes.getSelectedItem());
-			Integer anio = (Integer) comboBoxFechaAltaAnio.getSelectedIndex();
+			Integer anio = (Integer) comboBoxFechaAltaAnio.getSelectedItem();
 			for (Integer dia : Utilidades.getDias(mes, anio)) {
 				comboBoxFechaAltaDia.addItem(dia);
 			}

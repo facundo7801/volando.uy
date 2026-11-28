@@ -34,7 +34,7 @@
 					%>
 							<div class="col-md-6 col-lg-4 mb-4">
 								<div class="card shadow-sm h-100">
-									<img src="/ServidorWeb/Imagenes?nombreImagen=<%= paquete.getImagen() != null ? paquete.getImagen() : "noimg.jpg" %>" class="card-img-top imagen-paquete" alt="Imagen de paquete">
+									<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= paquete.getImagen() != null ? paquete.getImagen() : "noimg.jpg" %>" class="card-img-top imagen-paquete" alt="Imagen de paquete">
 			
 									<div class="card-body d-flex flex-column">					
 										<h5 class="card-title"><%=paquete.getNombre()%> </h5>

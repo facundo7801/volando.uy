@@ -24,8 +24,9 @@ public class Utilidades {
 	}
 
 	public static Integer[] getAnios() {
-		Integer[] anios = new Integer[101];
-		for (int i = 0; i < 101; i++) {
+		int anioActual = LocalDate.now().getYear();
+		Integer[] anios = new Integer[anioActual - 1924 + 1];
+		for (int i = 0; i < anios.length; i++) {
 			anios[i] = 1924 + i;
 		}
 

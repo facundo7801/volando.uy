@@ -53,7 +53,7 @@
 					%>
 						<div class="col-md-6 col-lg-4 mb-4">
 							<div class="card shadow-sm h-100">
-									<img src="/ServidorWeb/Imagenes?nombreImagen=<%= usuario.getImagen() != null ? usuario.getImagen() : "noimg.jpg" %>" alt="Imagen de usuario" 
+									<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= usuario.getImagen() != null ? usuario.getImagen() : "noimg.jpg" %>" alt="Imagen de usuario" 
                                  class="card-img-top imagen-ruta">
 									
 								<div class="card-body d-flex flex-column">

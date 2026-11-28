@@ -724,7 +724,7 @@ public class ReservarVuelo extends JInternalFrame {
 			comboBoxFechaDia.removeAllItems();
 		}
 		Integer mes = Utilidades.MesStringToInt((String) comboBoxFechaMes.getSelectedItem());
-		Integer anio = (Integer) comboBoxFechaAnio.getSelectedIndex();
+		Integer anio = (Integer) comboBoxFechaAnio.getSelectedItem();
 		for (Integer dia : Utilidades.getDias(mes, anio)) {
 			comboBoxFechaDia.addItem(dia);
 		}

@@ -1,9 +1,3 @@
 @echo off
-rem Navega al directorio de ServidorMobile
-cd ..\ServidorMobile
-
-rem Ejecuta Maven clean y package para generar el archivo .war
-mvn clean package
-
-rem Regresa al directorio original
-cd ..
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0compilar.ps1" ServidorMobile
+exit /b %errorlevel%

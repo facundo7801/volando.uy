@@ -502,7 +502,7 @@ public class AltaRutaDeVuelo extends JInternalFrame {
 			comboBoxFechaAltaDia.removeAllItems();
 		}
 		Integer mes = Utilidades.MesStringToInt((String) comboBoxFechaAltaMes.getSelectedItem());
-		Integer anio = (Integer) comboBoxFechaAltaAnio.getSelectedIndex();
+		Integer anio = (Integer) comboBoxFechaAltaAnio.getSelectedItem();
 		for (Integer dia : Utilidades.getDias(mes, anio)) {
 			comboBoxFechaAltaDia.addItem(dia);
 		}

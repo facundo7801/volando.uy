@@ -47,6 +47,10 @@ public class MainViewV2 extends JFrame {
    // }
 	
 	public static void main(String[] args) {
+		if (args.length == 1 && "--solo-servicios".equals(args[0])) {
+			new LoginPublicador().iniciarPublicacion();
+			return;
+		}
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
@@ -173,19 +177,7 @@ public class MainViewV2 extends JFrame {
 		gbc_btnCargarDatos.gridy = 9;
 		btnCargarDatos.addActionListener(e -> {
 			try {	
-				String proyectoPath = System.getProperty("user.dir");
-				DataLoader dataLoader = new DataLoader(true, proyectoPath);
-				dataLoader.loadAllFiles();
-				dataLoader.processUsuarios();
-				dataLoader.processCategorias();
-				dataLoader.processCiudades();
-				dataLoader.processRutasDeVuelo();
-				dataLoader.processVuelos();
-				dataLoader.processReservasYPasajes();
-				dataLoader.processPaquetes();
-				dataLoader.processPaquetesRutas();
-				dataLoader.processComprasPaquetes();
-				dataLoader.processSeguidos();
+				DataLoader.cargarDatosDeEjemplo();
 
 				
 				btnCargarDatos.setEnabled(false);

@@ -238,7 +238,7 @@ public class ComprarPaquete extends JInternalFrame {
 			comboBoxDia.removeAllItems();
 		}
 		Integer mes = Utilidades.MesStringToInt((String) comboBoxMes.getSelectedItem());
-		Integer anio = (Integer) comboBoxAnio.getSelectedIndex();
+		Integer anio = (Integer) comboBoxAnio.getSelectedItem();
 		for (Integer dia : Utilidades.getDias(mes, anio)) {
 			comboBoxDia.addItem(dia);
 		}

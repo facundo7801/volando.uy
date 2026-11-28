@@ -1,6 +1,6 @@
 package uy.edu.fing.volandouy.util;
 
-import java.io.File;
+import java.io.InputStream;
 import java.io.IOException;
 import java.sql.Time;
 import java.text.ParseException;
@@ -36,7 +36,6 @@ import uy.edu.fing.volandouy.modelo.Usuario;
 public class DataLoader {
 	private static final String DATE_FORMAT = "dd/MM/yyyy";
 	private boolean isWeb;
-	private String basePath;
 	private UsuarioController iusuario = new UsuarioController();
 	private VueloController ivuelo = new VueloController();
 	private PaqueteController ipaquete = new PaqueteController();
@@ -55,11 +54,30 @@ public class DataLoader {
 	private Map<String, Map<String, String>> comprasPaquetesMap = new HashMap<>();
 	private Map<String, Map<String, String>> checkInMap = new HashMap<>();
 	private Map<String, Map<String, String>> seguidosMap = new HashMap<>();
-	private Map<String, String> imagesMap = new HashMap<>();
 
 	public DataLoader(boolean isWeb, String basePath) {
 		this.isWeb = isWeb;
-		this.basePath = basePath;
+	}
+
+	private static boolean ejemplosCargados;
+
+	public static synchronized void cargarDatosDeEjemplo() throws Exception {
+		if (ejemplosCargados) {
+			return;
+		}
+		DataLoader dataLoader = new DataLoader(true, null);
+		dataLoader.loadAllFiles();
+		dataLoader.processUsuarios();
+		dataLoader.processCategorias();
+		dataLoader.processCiudades();
+		dataLoader.processRutasDeVuelo();
+		dataLoader.processVuelos();
+		dataLoader.processReservasYPasajes();
+		dataLoader.processPaquetes();
+		dataLoader.processPaquetesRutas();
+		dataLoader.processComprasPaquetes();
+		dataLoader.processSeguidos();
+		ejemplosCargados = true;
 	}
 
 	private Date parseDate(String dateString) {
@@ -94,7 +112,9 @@ public class DataLoader {
 	}
 
 	private Map<String, Map<String, String>> loadCSV(String filePath) throws IOException {
-		List<Map<String, String>> records = CSVReader.readCSV(filePath);
+		InputStream input = DataLoader.class.getResourceAsStream("/uy/edu/fing/volandouy/datos/" + filePath);
+		if (input == null) throw new IOException("CSV ausente: " + filePath);
+		List<Map<String, String>> records = CSVReader.readCSV(input);
 		Map<String, Map<String, String>> dataMap = new HashMap<>();
 
 		for (Map<String, String> record : records) {
@@ -104,87 +124,51 @@ public class DataLoader {
 		return dataMap;
 	}
 
-	private String getFilePath(String fileName) {
-		return "src/data/java/uy/edu/fing/volandouy/datos/" + fileName;
-	}
+	private String imageName(Map<String, String> row) {
+        String name = row.get("Imagen");
+        return isWeb && name != null && DataLoader.class.getResource("/imagenes/" + name) != null ? name : null;
+    }
 
-	private void loadImages() {
-		File imagesDir = new File(basePath + "/imagenes");
-		if (imagesDir.exists() && imagesDir.isDirectory()) {
-			File[] files = imagesDir.listFiles();
-			if (files != null) {
-				for (File file : files) {
-					if (file.isFile()) {
-						String fileName = file.getName();
-						String key = fileName.split("\\.")[0];
-						imagesMap.put(key, file.getName());
-					}
-				}
-			}
-		} else {
-			System.err.println("Directorio de imágenes no encontrado: " + imagesDir.getAbsolutePath());
-		}
-	}
-
-	public void loadAllFiles() throws IOException {
-		if (this.isWeb) {
-			// Cargar imágenes
-			loadImages();
-		}
-
+    public void loadAllFiles() throws IOException {
 		// Cargar usuarios
-		File usuariosFile = new File(getFilePath("2024Usuarios.csv"));
-		usuariosMap = loadCSV(usuariosFile.getAbsolutePath());
+		usuariosMap = loadCSV("2024Usuarios.csv");
 
 		// Cargar aerolíneas
-		File aerolineasFile = new File(getFilePath("2024Usuarios-Aerolineas.csv"));
-		aerolineasMap = loadCSV(aerolineasFile.getAbsolutePath());
+		aerolineasMap = loadCSV("2024Usuarios-Aerolineas.csv");
 
 		// Cargar clientes
-		File clientesFile = new File(getFilePath("2024Usuarios-Clientes.csv"));
-		clientesMap = loadCSV(clientesFile.getAbsolutePath());
+		clientesMap = loadCSV("2024Usuarios-Clientes.csv");
 
 		// Cargar categorías
-		File categoriaFile = new File(getFilePath("2024Categorias.csv"));
-		categoriasMap = loadCSV(categoriaFile.getAbsolutePath());
+		categoriasMap = loadCSV("2024Categorias.csv");
 
 		// Cargar ciudades
-		File ciudadesFile = new File(getFilePath("2024Ciudades.csv"));
-		ciudadesMap = loadCSV(ciudadesFile.getAbsolutePath());
+		ciudadesMap = loadCSV("2024Ciudades.csv");
 
 		// Cargar rutas de vuelo
-		File rutasFile = new File(getFilePath("2024RutasVuelos.csv"));
-		rutasMap = loadCSV(rutasFile.getAbsolutePath());
+		rutasMap = loadCSV("2024RutasVuelos.csv");
 
 		// Cargar vuelos
-		File vuelosFile = new File(getFilePath("2024Vuelos.csv"));
-		vuelosMap = loadCSV(vuelosFile.getAbsolutePath());
+		vuelosMap = loadCSV("2024Vuelos.csv");
 
 		// Cargar reservas
-		File reservasFile = new File(getFilePath("2024Reservas.csv"));
-		reservasMap = loadCSV(reservasFile.getAbsolutePath());
+		reservasMap = loadCSV("2024Reservas.csv");
 
 		// Cargar Pasajes
-		File pasajesFile = new File(getFilePath("2024Pasajes.csv"));
-		pasajesMap = loadCSV(pasajesFile.getAbsolutePath());
+		pasajesMap = loadCSV("2024Pasajes.csv");
 
 		// Cargar paquetes
-		File paquetesFile = new File(getFilePath("2024Paquetes.csv"));
-		paquetesMap = loadCSV(paquetesFile.getAbsolutePath());
+		paquetesMap = loadCSV("2024Paquetes.csv");
 
 		// Cargar paquetesRutas
-		File paquetesRutasFile = new File(getFilePath("2024PaquetesRutas.csv"));
-		paquetesRutasMap = loadCSV(paquetesRutasFile.getAbsolutePath());
+		paquetesRutasMap = loadCSV("2024PaquetesRutas.csv");
 
 		// Cargar compras de paquetes
-		File comprasPaquetesFile = new File(getFilePath("2024ComprasPaquetes.csv"));
-		comprasPaquetesMap = loadCSV(comprasPaquetesFile.getAbsolutePath());
+		comprasPaquetesMap = loadCSV("2024ComprasPaquetes.csv");
 
-		File checkInFile = new File(getFilePath("2024Checkin.csv"));
-		checkInMap = loadCSV(checkInFile.getAbsolutePath());
+		checkInMap = loadCSV("2024Checkin.csv");
 		
-		File seguidosFile = new File(getFilePath("2024Seguidos.csv"));
-		seguidosMap = loadCSV(seguidosFile.getAbsolutePath());
+		seguidosMap = loadCSV("2024Seguidos.csv");
 	}
 
 	public void processUsuarios() throws Exception {
@@ -212,7 +196,7 @@ public class DataLoader {
 		}
 		Date fechaAlta = parseDate(usuarioData.get("FechaAlta"));
 
-		String imagenRuta = imagesMap.get(usuarioRef);
+		String imagenRuta = imageName(usuarioData);
 		ClienteDto cliente = new ClienteDto(usuarioData.get("Nickname"), usuarioData.get("Nombre"),
 				usuarioData.get("Correo"), clienteData.get("Apellido"), parseDate(clienteData.get("FechaNacimiento")),
 				TipoDocumento.valueOf(clienteData.get("TipoDocumento").toUpperCase()),
@@ -231,7 +215,7 @@ public class DataLoader {
 
 		Date fechaAlta = parseDate(usuarioData.get("FechaAlta"));
 
-		String imagenRuta = imagesMap.get(usuarioRef);
+		String imagenRuta = imageName(usuarioData);
 		AerolineaDto aerolinea = new AerolineaDto(usuarioData.get("Nickname"), usuarioData.get("Nombre"),
 				usuarioData.get("Correo"), aerolineaData.get("Descripcion"), aerolineaData.get("SitioWeb"), null,
 				fechaAlta, usuarioData.get("Contraseña"), imagenRuta, null, null);
@@ -307,7 +291,7 @@ public class DataLoader {
 				fechaFinalizada = parseDate(rutaData.get("FechaFinalizada"));
 			}
 
-			String imagenRuta = imagesMap.get(rutaRef);
+			String imagenRuta = imageName(rutaData);
 
 			if (nombre == null || nombre.trim().isEmpty()) {
 				System.err.println(
@@ -384,7 +368,7 @@ public class DataLoader {
 			String rutaRef = vueloData.get("Ruta");
 			String aerolineaRef = vueloData.get("Aerolinea");
 
-			String imagenVuelo = imagesMap.get(vueloRef);
+			String imagenVuelo = imageName(vueloData);
 
 			Map<String, String> rutaData = rutasMap.get(rutaRef);
 			RutaDeVueloDto rutaDeVuelo = iusuario.obtenerRutaDeVueloPorNombre(rutaData.get("Nombre"));
@@ -470,7 +454,7 @@ public class DataLoader {
 			int periodoValidez = Integer.parseInt(paqueteData.get("Validez"));
 			float costoAsociado = Float.parseFloat(paqueteData.get("Costo"));
 			int descuento = Integer.parseInt(paqueteData.get("Descuento"));
-			String imagenRuta = imagesMap.get(paqueteRef);
+			String imagenRuta = imageName(paqueteData);
 
 			PaqueteDto paquete = new PaqueteDto(nombre, descripcion, periodoValidez, descuento, fecha, costoAsociado,
 					null, null, imagenRuta);

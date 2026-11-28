@@ -70,7 +70,7 @@ public class loginServlet extends HttpServlet {
 
 	private void verificarUsuario(String userName, String userPassword, HttpServletRequest request) throws Exception_Exception {
 		LoginService serviceImplementacion = WebServiceAdapter.getService(LoginService.class, "LoginService");
-		UsuarioDto usuarioLogeado = serviceImplementacion.getSession(userName, userPassword);
+		UsuarioDto usuarioLogeado = serviceImplementacion.getSessionMobile(userName, userPassword);
 		
 		if (usuarioLogeado != null) {
 			if (usuarioLogeado.getNickName().equals(userName)) {

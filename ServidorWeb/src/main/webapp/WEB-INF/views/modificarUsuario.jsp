@@ -100,7 +100,7 @@ h1 {
 					ClienteDto cliente = (ClienteDto) usuario;
 			%>
 			<div class="user-details">
-				<img src="/ServidorWeb/Imagenes?nombreImagen=<%= cliente.getImagen() != null ? cliente.getImagen() : "noimg.jpg" %>" alt="Imagen de cliente">
+				<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= cliente.getImagen() != null ? cliente.getImagen() : "noimg.jpg" %>" alt="Imagen de cliente">
 				<form action="modificarUsuarioServlet" method="post"
 					enctype="multipart/form-data" onsubmit="return validateForm();">
 					
@@ -199,7 +199,7 @@ h1 {
 			AerolineaDto aerolinea = (AerolineaDto) usuario;
 			%>
 			<div class="user-details">
-				<img src="/ServidorWeb/Imagenes?nombreImagen=<%= aerolinea.getImagen() != null ? aerolinea.getImagen() : "noimg.jpg" %>" alt="Imagen de aerolinea">
+				<img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= aerolinea.getImagen() != null ? aerolinea.getImagen() : "noimg.jpg" %>" alt="Imagen de aerolinea">
 				<form action="modificarUsuarioServlet" method="post"
 					enctype="multipart/form-data" onsubmit="return validateForm();">
 					<input type="hidden" name="nickname"

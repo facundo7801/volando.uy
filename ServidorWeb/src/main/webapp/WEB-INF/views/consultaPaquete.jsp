@@ -103,7 +103,7 @@ td, th {
 				List<ComercializaDto> rutas = (List<ComercializaDto>) paquete.getRutas();
 			%>
 			<div class="card">      
-                <img src="/ServidorWeb/Imagenes?nombreImagen=<%= paquete.getImagen() != null ? paquete.getImagen() : "noimg.jpg" %>" alt="Imagen de paquete">
+                <img src="${pageContext.request.contextPath}/Imagenes?nombreImagen=<%= paquete.getImagen() != null ? paquete.getImagen() : "noimg.jpg" %>" alt="Imagen de paquete">
 
 				<ul class="details-list">
 					<li><p>Nombre:</p> <strong><%=paquete.getNombre()%></strong></li>
